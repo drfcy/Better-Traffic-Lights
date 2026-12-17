@@ -7,6 +7,10 @@
 - Retried new-window matching briefly when a window-opening animation makes Accessibility and WindowServer report different frames.
 - Replaced the settings slider's Liquid Glass material with a solid thumb.
 
+## 1.5.10 - 2026-12-18
+
+- Replace the Sparkle update signing key. Install this version manually once to enable subsequent updates.
+
 ## 1.5.9 - 2026-12-17
 
 - Corrected traffic-light positions separately for MailMaster's main and compose windows.

@@ -24,9 +24,9 @@
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.5.9</string>
+    <string>1.5.10</string>
     <key>CFBundleVersion</key>
-    <string>20</string>
+    <string>21</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>LSUIElement</key>
@@ -36,7 +36,7 @@
     <key>NSAccessibilityUsageDescription</key>
     <string>用于定位可见窗口的标准按钮，并执行用户配置的关闭、最小化和缩放操作。</string>
     <key>SUPublicEDKey</key>
-    <string>sl18P/bav8QRxGl/hhs5BbVXRW6UXFxFyba6I1RHHlI=</string>
+    <string>SzUev3eTOn13GD7GdPxQvHA/+mv6C+f1xLARHaxAr4M=</string>
     <key>SURequireSignedFeed</key>
     <true/>
     <key>SUSignedFeedFailureExpirationInterval</key>

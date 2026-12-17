@@ -1,6 +1,6 @@
 # Publishing in-app updates
 
-Version 1.5.8 adds Sparkle 2.10.1. Settings → Check for Updates compares the installed bundle build with the signed feed, then offers download, verification, installation, and relaunch. Background checking and unattended installation are off by default. Versions 1.5.7 and earlier require one manual upgrade to install this updater.
+Version 1.5.8 adds Sparkle 2.10.1. Version 1.5.10 replaces the update key. Users of earlier versions must install 1.5.10 manually once. Settings → Check for Updates compares the installed bundle build with the signed feed, then offers download, verification, installation, and relaunch. Background checking and unattended installation are off by default. Versions 1.5.7 and earlier require one manual upgrade to install this updater.
 
 The app uses separate `appcast-arm64.xml` and `appcast-x86_64.xml` assets from the latest GitHub Release. Keep both feeds and their signed ZIP archives in each new release; publishing only a DMG would break subsequent checks. The public key is in `Info.plist`. Its private key is stored only in the publishing Mac's login Keychain under the Sparkle account `app.trafficlightsplus.mac`; never commit or upload it.
 
@@ -13,6 +13,8 @@ The app uses separate `appcast-arm64.xml` and `appcast-x86_64.xml` assets from t
 Swift Package Manager credential lookup is disabled in the build script because the dependency and its binary release are public. Downloaded dependency archives are still checked against SwiftPM's pinned checksum. The packaged application embeds Sparkle and its signed helper programs; `validate-release-asset.sh` checks the framework, feed URL, key, version, architecture, and code signatures.
 
 ## 中文
+
+1.5.10 更换了更新签名密钥，旧版用户需手动安装一次。
 
 从 1.5.8 开始，“检查更新”可以完成版本判断、下载、签名验证、安装与重启。1.5.7 及更早版本需要先手动升级一次。默认不进行后台检查或无人值守安装。
 
