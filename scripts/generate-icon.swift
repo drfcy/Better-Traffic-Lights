@@ -156,24 +156,13 @@ for (filename, size) in variants {
     try data.write(to: outputDirectory.appendingPathComponent(filename))
 }
 
-func appendUInt32(_ value: UInt32, to data: inout Data) {
-    var bigEndian = value.bigEndian
-    withUnsafeBytes(of: &bigEndian) { data.append(contentsOf: $0) }
-}
-
-let icnsEntries: [(String, Int)] = [
-    ("icp4", 16), ("icp5", 32), ("icp6", 64),
-    ("ic07", 128), ("ic08", 256), ("ic09", 512), ("ic10", 1024)
-]
-var body = Data()
-for (type, size) in icnsEntries {
-    guard let png = rendered[size], let typeData = type.data(using: .ascii) else { continue }
-    body.append(typeData)
-    appendUInt32(UInt32(png.count + 8), to: &body)
-    body.append(png)
-}
-var icns = Data("icns".utf8)
-appendUInt32(UInt32(body.count + 8), to: &icns)
-icns.append(body)
 try FileManager.default.createDirectory(at: icnsURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-try icns.write(to: icnsURL)
+
+let iconutil = Process()
+iconutil.executableURL = URL(fileURLWithPath: "/usr/bin/iconutil")
+iconutil.arguments = ["--convert", "icns", "--output", icnsURL.path, outputDirectory.path]
+try iconutil.run()
+iconutil.waitUntilExit()
+guard iconutil.terminationStatus == 0 else {
+    throw CocoaError(.fileWriteUnknown)
+}

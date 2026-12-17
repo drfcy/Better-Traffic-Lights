@@ -7,6 +7,11 @@
 - Retried new-window matching briefly when a window-opening animation makes Accessibility and WindowServer report different frames.
 - Replaced the settings slider's Liquid Glass material with a solid thumb.
 
+## 1.5.9 - 2026-12-17
+
+- Corrected traffic-light positions separately for MailMaster's main and compose windows.
+- Generate the app icon with macOS `iconutil` to preserve small icon representations.
+
 ## 1.5.8 - 2026-11-17
 
 - Replaced the release-page-only update check with Sparkle 2.10.1, including version detection, download progress, signed-package verification, installation, and relaunch.

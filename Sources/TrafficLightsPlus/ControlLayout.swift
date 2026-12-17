@@ -15,8 +15,26 @@ struct ControlLayout {
         _ reportedFrame: CGRect,
         windowFrame: CGRect,
         bundleIdentifier: String?,
-        isFullScreen: Bool
+        isFullScreen: Bool,
+        windowTitle: String? = nil
     ) -> CGRect {
+        // MailMaster reports 12 × 14 pt AX frames whose centers sit above
+        // and to the left of the visible traffic lights (20 pt spacing).
+        if bundleIdentifier == "com.netease.macmail", !isFullScreen,
+           abs(reportedFrame.width - 12) < 0.5,
+           abs(reportedFrame.height - 14) < 0.5,
+           windowFrame.contains(reportedFrame) {
+            let offset = reportedFrame.midX - windowFrame.minX
+            let index = Int(round((offset - 16) / 20))
+            if (0...2).contains(index), abs(offset - CGFloat(16 + index * 20)) < 1,
+               abs(reportedFrame.midY - windowFrame.minY - 14) < 1 {
+                // The main window draws its lights differently from the compose window.
+                if windowTitle == "网易邮箱大师" {
+                    return reportedFrame.offsetBy(dx: CGFloat(index - 3), dy: -1)
+                }
+                return reportedFrame.offsetBy(dx: CGFloat(4 + index), dy: 4)
+            }
+        }
         // NetEase Music 3.0.x can report its traffic lights one 28 pt title bar
         // above the window, including after a relaunch. Only correct that
         // out-of-window geometry; later, valid AX updates must not move twice.

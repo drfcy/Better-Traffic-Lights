@@ -237,7 +237,8 @@ final class WindowOverlay {
                     reportedFrame,
                     windowFrame: frame,
                     bundleIdentifier: application?.bundleIdentifier,
-                    isFullScreen: isFullScreen
+                    isFullScreen: isFullScreen,
+                    windowTitle: title
                 )
                 nativeFrameOffsets[action] = CGRect(
                     x: nativeFrame.minX - frame.minX,
@@ -1162,7 +1163,8 @@ final class WindowOverlay {
                       reportedButtonFrame,
                       windowFrame: targetWindowFrame,
                       bundleIdentifier: NSRunningApplication(processIdentifier: key.pid)?.bundleIdentifier,
-                      isFullScreen: isFullScreen
+                      isFullScreen: isFullScreen,
+                      windowTitle: title
                   ),
                   targetWindowFrame: targetWindowFrame,
                   displayFrames: Self.activeDisplayFrames()
